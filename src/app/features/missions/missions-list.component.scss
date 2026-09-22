@@ -1,0 +1,99 @@
+.missions-page {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.25rem 0;
+  }
+  .subtitle {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .create-btn {
+    mat-icon { margin-right: 4px; }
+  }
+}
+
+.table-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+
+  mat-card-content {
+    padding: 0;
+  }
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.missions-table {
+  width: 100%;
+  background: transparent;
+
+  th {
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  td {
+    color: #e2e8f0;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+
+    .sub-desc {
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+  }
+
+  .code-badge {
+    background: rgba(0, 242, 254, 0.1);
+    color: #00f2fe;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: 600;
+  }
+
+  .status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    &.status-active { background: rgba(0, 242, 254, 0.15); color: #00f2fe; border: 1px solid #00f2fe; }
+    &.status-completed { background: rgba(0, 230, 118, 0.15); color: #00e676; border: 1px solid #00e676; }
+    &.status-failed { background: rgba(255, 23, 68, 0.15); color: #ff1744; border: 1px solid #ff1744; }
+  }
+
+  .progress-col {
+    min-width: 140px;
+    .bar-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      mat-progress-bar { height: 6px; border-radius: 3px; }
+      .pct { font-size: 0.8rem; color: #00f2fe; font-weight: 600; }
+    }
+  }
+
+  .text-right { text-align: right; }
+}

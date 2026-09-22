@@ -1,0 +1,52 @@
+<div class="astronauts-page">
+  <header class="page-header">
+    <h1>Detalle y Telemetría de Astronautas (S3)</h1>
+    <p class="subtitle">Monitoreo biométrico reactivo de la tripulación en misión mediante flujos RxJS en tiempo real.</p>
+  </header>
+
+  <div class="astronauts-grid">
+    @for (astronaut of astronauts$ | async; track astronaut.id) {
+      <mat-card class="astronaut-card">
+        <mat-card-header>
+          <div class="avatar-circle">
+            <mat-icon>face</mat-icon>
+          </div>
+          <mat-card-title>{{ astronaut.name }}</mat-card-title>
+          <mat-card-subtitle>{{ astronaut.role }} | {{ astronaut.missionName }}</mat-card-subtitle>
+          <span class="spacer"></span>
+          <span class="health-chip" [ngClass]="'health-' + astronaut.healthStatus.toLowerCase()">
+            {{ astronaut.healthStatus }}
+          </span>
+        </mat-card-header>
+
+        <mat-card-content class="telemetry-box">
+          <div class="biometric-item">
+            <div class="bio-header">
+              <mat-icon class="pulse-icon">favorite</mat-icon>
+              <span>Ritmo Cardíaco (BPM)</span>
+              <span class="bio-val">{{ astronaut.heartRate }} bpm</span>
+            </div>
+            <mat-progress-bar
+              mode="determinate"
+              [value]="(astronaut.heartRate / 140) * 100"
+              [color]="astronaut.heartRate > 100 ? 'warn' : 'primary'">
+            </mat-progress-bar>
+          </div>
+
+          <div class="biometric-item">
+            <div class="bio-header">
+              <mat-icon class="o2-icon">air</mat-icon>
+              <span>Saturación de Oxígeno (SpO2)</span>
+              <span class="bio-val" [class.warn-text]="astronaut.oxygenLevel < 95">{{ astronaut.oxygenLevel }}%</span>
+            </div>
+            <mat-progress-bar
+              mode="determinate"
+              [value]="astronaut.oxygenLevel"
+              [color]="astronaut.oxygenLevel < 95 ? 'warn' : 'accent'">
+            </mat-progress-bar>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</div>

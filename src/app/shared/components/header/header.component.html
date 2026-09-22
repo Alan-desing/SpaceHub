@@ -1,0 +1,26 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <button mat-icon-button (click)="onToggleSidenav()" class="menu-btn" aria-label="Menú">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <div class="brand">
+    <mat-icon class="brand-icon">rocket_launch</mat-icon>
+    <span class="brand-title">SpaceHub</span>
+    <span class="brand-sub">Control Center</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="actions">
+    <button mat-stroked-button color="accent" (click)="triggerSimulatedAlert()" class="alert-trigger-btn">
+      <mat-icon>warning</mat-icon>
+      <span class="btn-text">Simular Alerta (S6)</span>
+    </button>
+
+    <button mat-icon-button routerLink="/dashboard" aria-label="Alertas">
+      <mat-icon [matBadge]="unreadAlertsCount$ | async" matBadgeColor="warn" [matBadgeHidden]="(unreadAlertsCount$ | async) === 0">
+        notifications
+      </mat-icon>
+    </button>
+  </div>
+</mat-toolbar>

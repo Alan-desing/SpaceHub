@@ -1,0 +1,29 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #0b132b;
+}
+
+.sidenav-container {
+  flex: 1;
+  background-color: #0b132b;
+}
+
+.main-sidenav {
+  width: 240px;
+  background: #1c2541;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.main-content {
+  background: #0b132b;
+  overflow-y: auto;
+
+  @media (max-width: 768px) {
+    .main-sidenav {
+      width: 220px;
+    }
+  }
+}

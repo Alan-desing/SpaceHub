@@ -1,0 +1,90 @@
+<div class="orbit-page">
+  <header class="page-header">
+    <h1>Mapa de Trayectoria y Órbita (S2)</h1>
+    <p class="subtitle">Simulación gráfica de órbita satelital y telemetría espacial en tiempo real.</p>
+  </header>
+
+  <div class="orbit-layout">
+    <!-- Left Column: Interactive Canvas Container -->
+    <mat-card class="canvas-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>public</mat-icon>
+        <mat-card-title>Simulación Orbital Canvas</mat-card-title>
+        <mat-card-subtitle>Vector de Posición y Enlace de Comunicaciones</mat-card-subtitle>
+        <span class="spacer"></span>
+        <span class="live-indicator" [class.paused]="isPaused">
+          <span class="dot"></span> {{ isPaused ? 'PAUSADO' : 'TRANSMISIÓN EN VIVO' }}
+        </span>
+      </mat-card-header>
+
+      <mat-card-content class="canvas-wrapper">
+        <canvas #mapCanvas width="800" height="460" class="orbit-canvas"></canvas>
+
+        <!-- Canvas Controls -->
+        <div class="canvas-controls">
+          <div class="select-group">
+            <mat-form-field appearance="outline" class="sat-select">
+              <mat-label>Objeto Orbital</mat-label>
+              <mat-select [(value)]="selectedSatellite">
+                @for (sat of satellites; track sat) {
+                  <mat-option [value]="sat">{{ sat }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="btn-group">
+            <button mat-mini-fab color="primary" (click)="togglePause()" matTooltip="Play/Pausa">
+              <mat-icon>{{ isPaused ? 'play_arrow' : 'pause' }}</mat-icon>
+            </button>
+            <button mat-stroked-button [class.active-spd]="speed === 1" (click)="setSpeed(1)">1x</button>
+            <button mat-stroked-button [class.active-spd]="speed === 2" (click)="setSpeed(2)">2x</button>
+            <button mat-stroked-button [class.active-spd]="speed === 5" (click)="setSpeed(5)">5x</button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Right Column: Telemetry Specs Panel -->
+    <div class="telemetry-panel">
+      <mat-card class="telemetry-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>tune</mat-icon>
+          <mat-card-title>Telemetría en Vivo</mat-card-title>
+          <mat-card-subtitle>{{ selectedSatellite }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content class="telemetry-content">
+          <div class="metric-row">
+            <span class="label">Velocidad Orbital:</span>
+            <span class="val highlight">{{ velocity | number:'1.0-0' }} km/h</span>
+          </div>
+
+          <div class="metric-row">
+            <span class="label">Altitud Promedio:</span>
+            <span class="val">{{ altitude | number:'1.0-0' }} km</span>
+          </div>
+
+          <div class="metric-row">
+            <span class="label">Ángulo Posición Orbital:</span>
+            <span class="val">{{ angle | number:'1.0-0' }}°</span>
+          </div>
+
+          <div class="metric-row">
+            <span class="label">Periodo de Órbita:</span>
+            <span class="val">{{ period }} min</span>
+          </div>
+
+          <div class="metric-row">
+            <span class="label">Inclinación Orbital:</span>
+            <span class="val">{{ inclination }}°</span>
+          </div>
+
+          <div class="metric-row">
+            <span class="label">Estado de Transmisión:</span>
+            <span class="val success">ENLACE 100% OK</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

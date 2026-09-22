@@ -1,0 +1,148 @@
+<div class="dashboard-container">
+  <header class="page-header">
+    <h1>Centro de Control de Misiones</h1>
+    <p class="subtitle">Monitoreo reactivo en tiempo real de misiones, telemetría y alertas del sistema espacial.</p>
+  </header>
+
+  <!-- Metrics Grid -->
+  <div class="metrics-grid">
+    <mat-card class="metric-card">
+      <mat-card-content>
+        <div class="metric-icon total">
+          <mat-icon>rocket</mat-icon>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value">{{ totalCount$ | async }}</span>
+          <span class="metric-label">Misiones Totales</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="metric-card">
+      <mat-card-content>
+        <div class="metric-icon active">
+          <mat-icon>play_circle</mat-icon>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value">{{ activeCount$ | async }}</span>
+          <span class="metric-label">Misiones Activas</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="metric-card">
+      <mat-card-content>
+        <div class="metric-icon completed">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value">{{ completedCount$ | async }}</span>
+          <span class="metric-label">Completadas</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="metric-card">
+      <mat-card-content>
+        <div class="metric-icon failed">
+          <mat-icon>error</mat-icon>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value">{{ failedCount$ | async }}</span>
+          <span class="metric-label">Fallidas</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Main Content Layout (Missions + Chart & Alerts) -->
+  <div class="dashboard-layout">
+    <!-- Left Column: Mission Cards (S1) -->
+    <div class="missions-section">
+      <div class="section-title">
+        <mat-icon>dashboard</mat-icon>
+        <h2>Misiones Espaciales en Curso</h2>
+      </div>
+
+      <div class="missions-grid">
+        @for (mission of missions$ | async; track mission.id) {
+          <mat-card class="mission-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar class="card-avatar">satellite_alt</mat-icon>
+              <mat-card-title>{{ mission.name }}</mat-card-title>
+              <mat-card-subtitle>{{ mission.code }} | Launch: {{ mission.launchDate }}</mat-card-subtitle>
+              <span class="spacer"></span>
+              <span class="status-badge" [ngClass]="mission.status | missionStatus">
+                {{ mission.status }}
+              </span>
+            </mat-card-header>
+
+            <mat-card-content>
+              <p class="description">{{ mission.description }}</p>
+              <div class="progress-container">
+                <div class="progress-header">
+                  <span>Progreso de Misión</span>
+                  <span class="progress-val">{{ mission.progress }}%</span>
+                </div>
+                <mat-progress-bar
+                  mode="determinate"
+                  [value]="mission.progress"
+                  [color]="mission.status === 'Fallida' ? 'warn' : 'primary'">
+                </mat-progress-bar>
+              </div>
+              <div class="meta-tags">
+                <mat-chip-set>
+                  <mat-chip class="custom-chip">
+                    <mat-icon matChipAvatar>group</mat-icon> Tripulantes: {{ mission.crewCount }}
+                  </mat-chip>
+                  <mat-chip class="custom-chip">
+                    <mat-icon matChipAvatar>public</mat-icon> {{ mission.orbitType }}
+                  </mat-chip>
+                </mat-chip-set>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </div>
+
+    <!-- Right Column: Chart.js & Alert Feed -->
+    <div class="side-panel">
+      <!-- Chart.js Widget -->
+      <mat-card class="panel-card chart-card-wrapper">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>pie_chart</mat-icon>
+          <mat-card-title>Distribución por Estado</mat-card-title>
+          <mat-card-subtitle>Chart.js Visual Analytics</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content class="chart-content">
+          <div class="canvas-container">
+            <canvas #chartCanvas></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Alert Feed Widget (S6) -->
+      <mat-card class="panel-card alert-feed">
+        <mat-card-header>
+          <mat-icon mat-card-avatar class="alert-icon">notifications_active</mat-icon>
+          <mat-card-title>Alertas en Tiempo Real (S6)</mat-card-title>
+          <mat-card-subtitle>RxJS Subject Stream</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="alert-list">
+            @for (alert of alerts$ | async; track alert.id) {
+              <div class="alert-item" [ngClass]="'sev-' + alert.severity">
+                <div class="alert-header">
+                  <span class="alert-title">{{ alert.title }}</span>
+                  <span class="alert-time">{{ alert.timestamp | date:'shortTime' }}</span>
+                </div>
+                <p class="alert-msg">{{ alert.message }}</p>
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,1 +1,69 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Define dark theme palettes
+$space-primary: mat.m2-define-palette(mat.$m2-cyan-palette, 500);
+$space-accent: mat.m2-define-palette(mat.$m2-amber-palette, A200, A100, A400);
+$space-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+$space-dark-theme: mat.m2-define-dark-theme((
+  color: (
+    primary: $space-primary,
+    accent: $space-accent,
+    warn: $space-warn
+  )
+));
+
+@include mat.all-component-themes($space-dark-theme);
+
+// Global reset & custom dark space styling
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #0b132b;
+  color: #e2e8f0;
+}
+
+// Custom Material Dialog & Snackbar styling in dark mode
+.cdk-overlay-pane {
+  .mat-mdc-dialog-container {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    border-radius: 12px;
+  }
+}
+
+.mat-mdc-snack-bar-container {
+  &.snack-critical {
+    --mdc-snackbar-container-color: #ff1744;
+    --mdc-snackbar-supporting-text-color: #ffffff;
+  }
+  &.snack-warning {
+    --mdc-snackbar-container-color: #ffab00;
+    --mdc-snackbar-supporting-text-color: #000000;
+  }
+  &.snack-info {
+    --mdc-snackbar-container-color: #00f2fe;
+    --mdc-snackbar-supporting-text-color: #000000;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b132b;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c2541;
+  border-radius: 3px;
+  &:hover {
+    background: #00f2fe;
+  }
+}

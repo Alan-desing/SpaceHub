@@ -1,0 +1,30 @@
+.nav-list {
+  padding-top: 1rem;
+
+  a {
+    color: #a0aec0;
+    margin: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background: rgba(0, 242, 254, 0.08);
+      color: #00f2fe;
+    }
+
+    &.active-link {
+      background: rgba(0, 242, 254, 0.15);
+      color: #00f2fe;
+      font-weight: 600;
+      border-left: 4px solid #00f2fe;
+
+      mat-icon {
+        color: #00f2fe;
+      }
+    }
+
+    mat-icon {
+      color: #718096;
+    }
+  }
+}

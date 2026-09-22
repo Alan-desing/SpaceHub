@@ -1,0 +1,74 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Editar Misión Espacial' : 'Nueva Misión Espacial' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="missionForm" class="dialog-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombre de la Misión</mat-label>
+        <input matInput formControlName="name" placeholder="Ej: Artemis III">
+        @if (missionForm.get('name')?.hasError('required')) {
+          <mat-error>El nombre es obligatorio.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Código</mat-label>
+        <input matInput formControlName="code" placeholder="Ej: ART-03">
+        @if (missionForm.get('code')?.hasError('required')) {
+          <mat-error>Requerido.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Estado de Misión</mat-label>
+        <mat-select formControlName="status">
+          @for (st of statuses; track st) {
+            <mat-option [value]="st">{{ st }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Progreso (%)</mat-label>
+        <input matInput type="number" formControlName="progress" min="0" max="100">
+        @if (missionForm.get('progress')?.hasError('max') || missionForm.get('progress')?.hasError('min')) {
+          <mat-error>Entre 0 y 100.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de Lanzamiento</mat-label>
+        <input matInput type="date" formControlName="launchDate">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nº Tripulantes</mat-label>
+        <input matInput type="number" formControlName="crewCount" min="0">
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tipo de Órbita / Trayectoria</mat-label>
+      <input matInput formControlName="orbitType" placeholder="Ej: Órbita Lunar">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descripción / Objetivos</mat-label>
+      <textarea matInput formControlName="description" rows="3" placeholder="Detalles de la misión..."></textarea>
+      @if (missionForm.get('description')?.hasError('required')) {
+        <mat-error>La descripción es obligatoria.</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="missionForm.invalid" (click)="onSubmit()">
+    {{ isEditMode ? 'Guardar Cambios' : 'Crear Misión' }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,83 @@
+.astronauts-page {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+  h1 { font-size: 1.8rem; font-weight: 700; color: #ffffff; margin: 0 0 0.25rem 0; }
+  .subtitle { color: #94a3b8; font-size: 0.95rem; margin: 0; }
+}
+
+.astronauts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.astronaut-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+
+  .avatar-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0, 242, 254, 0.15);
+    color: #00f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+  }
+
+  .health-chip {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    &.health-óptimo { background: rgba(0, 230, 118, 0.15); color: #00e676; border: 1px solid #00e676; }
+    &.health-estable { background: rgba(255, 171, 0, 0.15); color: #ffab00; border: 1px solid #ffab00; }
+    &.health-crítico { background: rgba(255, 23, 68, 0.15); color: #ff1744; border: 1px solid #ff1744; }
+  }
+
+  .telemetry-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 1rem;
+
+    .biometric-item {
+      .bio-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        margin-bottom: 6px;
+
+        .pulse-icon { color: #ff1744; font-size: 18px; width: 18px; height: 18px; }
+        .o2-icon { color: #00f2fe; font-size: 18px; width: 18px; height: 18px; }
+
+        .bio-val {
+          margin-left: auto;
+          font-weight: 600;
+          color: #f8fafc;
+          font-family: monospace;
+
+          &.warn-text { color: #ff1744; }
+        }
+      }
+
+      mat-progress-bar {
+        height: 6px;
+        border-radius: 3px;
+      }
+    }
+  }
+}
+
+.spacer { flex: 1 1 auto; }

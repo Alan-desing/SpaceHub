@@ -1,0 +1,90 @@
+<div class="missions-page">
+  <header class="page-header">
+    <div class="header-left">
+      <h1>Gestión y CRUD de Misiones (S7)</h1>
+      <p class="subtitle">Creación, edición, consulta y eliminación de misiones espaciales.</p>
+    </div>
+    <button mat-raised-button color="primary" class="create-btn" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon> Nueva Misión
+    </button>
+  </header>
+
+  <mat-card class="table-card">
+    <mat-card-content>
+      <div class="table-responsive">
+        <table mat-table [dataSource]="(missions$ | async) || []" class="missions-table">
+
+          <!-- Code Column -->
+          <ng-container matColumnDef="code">
+            <th mat-header-cell *matHeaderCellDef>Código</th>
+            <td mat-cell *matCellDef="let mission">
+              <span class="code-badge">{{ mission.code }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Nombre Misión</th>
+            <td mat-cell *matCellDef="let mission">
+              <strong>{{ mission.name }}</strong>
+              <div class="sub-desc">{{ mission.orbitType }}</div>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Estado</th>
+            <td mat-cell *matCellDef="let mission">
+              <span class="status-badge" [ngClass]="mission.status | missionStatus">
+                {{ mission.status }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Progress Column -->
+          <ng-container matColumnDef="progress">
+            <th mat-header-cell *matHeaderCellDef>Progreso</th>
+            <td mat-cell *matCellDef="let mission" class="progress-col">
+              <div class="bar-wrapper">
+                <mat-progress-bar mode="determinate" [value]="mission.progress"></mat-progress-bar>
+                <span class="pct">{{ mission.progress }}%</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Crew Column -->
+          <ng-container matColumnDef="crewCount">
+            <th mat-header-cell *matHeaderCellDef>Tripulantes</th>
+            <td mat-cell *matCellDef="let mission">
+              {{ mission.crewCount > 0 ? mission.crewCount + ' Astronautas' : 'No Tripulada' }}
+            </td>
+          </ng-container>
+
+          <!-- Launch Date Column -->
+          <ng-container matColumnDef="launchDate">
+            <th mat-header-cell *matHeaderCellDef>Lanzamiento</th>
+            <td mat-cell *matCellDef="let mission">
+              {{ mission.launchDate }}
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="text-right">Acciones</th>
+            <td mat-cell *matCellDef="let mission" class="text-right">
+              <button mat-icon-button color="primary" (click)="openEditDialog(mission)" matTooltip="Editar">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteMission(mission)" matTooltip="Eliminar">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

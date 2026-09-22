@@ -1,0 +1,77 @@
+.history-page {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+  h1 { font-size: 1.8rem; font-weight: 700; color: #ffffff; margin: 0 0 0.25rem 0; }
+  .subtitle { color: #94a3b8; font-size: 0.95rem; margin: 0; }
+}
+
+.filter-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+
+  .filter-content {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .search-field { flex: 2; min-width: 260px; margin-bottom: -1.25em; }
+    .filter-select { flex: 1; min-width: 160px; margin-bottom: -1.25em; }
+
+    .reset-btn {
+      height: 48px;
+      mat-icon { margin-right: 4px; }
+    }
+  }
+}
+
+.table-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+
+  mat-card-content { padding: 0; }
+}
+
+.table-responsive { overflow-x: auto; }
+
+.history-table {
+  width: 100%;
+  background: transparent;
+
+  th {
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  td {
+    color: #e2e8f0;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+
+    .date-text { font-family: monospace; color: #94a3b8; }
+    .rocket-tag { color: #00f2fe; }
+    .site-text { font-size: 0.85rem; color: #64748b; }
+  }
+
+  .status-chip {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    &.status-éxito { background: rgba(0, 230, 118, 0.15); color: #00e676; border: 1px solid #00e676; }
+    &.status-fallido { background: rgba(255, 23, 68, 0.15); color: #ff1744; border: 1px solid #ff1744; }
+    &.status-abortado { background: rgba(255, 171, 0, 0.15); color: #ffab00; border: 1px solid #ffab00; }
+  }
+}

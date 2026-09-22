@@ -6,5 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'space-hub';
+  title = 'SpaceHub';
+  isMobileSidenavOpen = false;
+
+  toggleSidenav(): void {
+    this.isMobileSidenavOpen = !this.isMobileSidenavOpen;
+  }
 }

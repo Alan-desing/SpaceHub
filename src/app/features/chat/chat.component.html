@@ -1,0 +1,78 @@
+<div class="chat-page">
+  <header class="page-header">
+    <h1>Chat de Control y Telecomunicaciones (S4)</h1>
+    <p class="subtitle">Comunicación interactiva mediante RxJS Subject con soporte para comandos de sistema.</p>
+  </header>
+
+  <div class="chat-layout">
+    <!-- Main Chat Window -->
+    <mat-card class="chat-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>forum</mat-icon>
+        <mat-card-title>Canal Directo Misión Orion</mat-card-title>
+        <mat-card-subtitle>Enlace RxJS Subject Active Stream</mat-card-subtitle>
+        <span class="spacer"></span>
+        <button mat-stroked-button color="accent" class="random-btn" (click)="triggerRandomMessage()">
+          <mat-icon>shuffle</mat-icon> Mensaje Aleatorio
+        </button>
+      </mat-card-header>
+
+      <mat-card-content class="chat-content">
+        <!-- Messages Scroll Box -->
+        <div class="messages-container" #scrollContainer>
+          @for (msg of messages$ | async; track msg.id) {
+            <div class="message-bubble" [ngClass]="[msg.sender.toLowerCase(), msg.type || '']">
+              <div class="msg-header">
+                <span class="sender-tag">{{ msg.sender }}</span>
+                <span class="timestamp">{{ msg.timestamp | date:'HH:mm:ss' }}</span>
+              </div>
+              <div class="msg-body" [class.command-text]="msg.isCommand">
+                {{ msg.text }}
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Command Shortcuts & Input Box -->
+        <div class="input-section">
+          <div class="quick-commands">
+            <span class="cmd-label">Comandos Rápidos:</span>
+            <button mat-chip-option (click)="executeCommand('status')">status</button>
+            <button mat-chip-option (click)="executeCommand('help')">help</button>
+            <button mat-chip-option (click)="executeCommand('telemetry')">telemetry</button>
+            <button mat-chip-option (click)="executeCommand('clear')">clear</button>
+          </div>
+
+          <form (submit)="sendMessage()" class="chat-form">
+            <mat-form-field appearance="outline" class="chat-input">
+              <mat-label>Escribe un mensaje o comando (ej. status, help)...</mat-label>
+              <input matInput [(ngModel)]="messageInput" name="messageInput" autocomplete="off">
+            </mat-form-field>
+            <button mat-fab color="primary" type="submit" [disabled]="!messageInput.trim()" aria-label="Enviar">
+              <mat-icon>send</mat-icon>
+            </button>
+          </form>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Side Help Info Card -->
+    <div class="side-info">
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>terminal</mat-icon>
+          <mat-card-title>Consola de Comandos</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="info-body">
+          <p>Esta consola simula la comunicación en tiempo real mediante un <code>Subject&lt;ChatMessage&gt;</code> de RxJS.</p>
+          <ul>
+            <li><code>status</code>: Consulta el estado general de las misiones.</li>
+            <li><code>help</code>: Muestra ayuda sobre la sintaxis.</li>
+            <li><code>telemetry</code>: Obtiene telemetría de la cápsula Orion.</li>
+            <li><code>clear</code>: Limpia el historial de la pantalla.</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

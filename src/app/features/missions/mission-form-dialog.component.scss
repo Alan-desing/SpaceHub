@@ -1,0 +1,21 @@
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  min-width: 480px;
+
+  @media (max-width: 600px) {
+    min-width: 100%;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 1rem;
+    mat-form-field { flex: 1; }
+  }
+
+  .full-width {
+    width: 100%;
+  }
+}
